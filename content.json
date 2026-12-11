@@ -1020,5 +1020,79 @@
       ]
     ],
     "scope": "The recovery figures describe the Freddie Mac DR environment. Apple responsibilities distinguish individually owned systems from platform infrastructure co-owned with the team."
-  }
+  },
+  "capability_spotlight": [
+    {
+      "id": "gpu-llm-infra",
+      "case": "genai",
+      "theme": "gpu",
+      "title": "GPU & LLM Infrastructure",
+      "summary": "ARM64 bare metal, NVIDIA GPU Kubernetes on AWS EKS, and production model serving.",
+      "detail": "At Apple, I owned on-premises ARM64 Kubernetes and AWS EKS GPU fleet operations. I used GPU Operator, Karpenter and DCGM for fleet operations and co-developed tooling that staged model weights, verified them and deployed serving workloads through GitOps.",
+      "points": [
+        [
+          "Fleet operations",
+          "Built and upgraded GPU clusters, planned capacity, and investigated GPU, storage and connectivity failures."
+        ],
+        [
+          "Model serving",
+          "Supported vLLM deployment, shared model storage, workload placement and serving SLOs."
+        ]
+      ]
+    },
+    {
+      "id": "training-platform",
+      "case": "genai",
+      "theme": "training",
+      "title": "Training & Fine-Tuning Infrastructure",
+      "summary": "GPU capacity planning for training, LoRA fine-tuning, evaluation, and inference.",
+      "detail": "I worked with principal developers on GPU scheduling at Apple. We reserved daytime capacity for inference, then scheduled training, model evaluation, LoRA tuning and RL post-training workloads overnight.",
+      "points": [
+        [
+          "Shared GPU capacity",
+          "Sized serving replicas against SLOs and error budgets and planned training windows around production demand."
+        ],
+        [
+          "Workload operations",
+          "Used Slurm for model validation and inference evaluation and worked with Ray head/worker and KubeRay deployment configurations."
+        ]
+      ]
+    },
+    {
+      "id": "simulation-rl-ops",
+      "case": "genai",
+      "theme": "simulation",
+      "title": "Simulation & RL Ops",
+      "summary": "Production RL post-training scheduling and an infrastructure design for simulation workloads.",
+      "detail": "My Apple experience included scheduling GPU capacity for RL post-training. For simulation infrastructure, my design focus is how to schedule simulation workers, collect rollout data, and hand it to training and evaluation pipelines while keeping inference capacity available.",
+      "points": [
+        [
+          "Simulation design",
+          "Separate simulation workers and training jobs into resource pools with explicit CPU/GPU quotas, queue priorities, and job-level telemetry."
+        ],
+        [
+          "Data and evaluation design",
+          "Version scenarios, rollout datasets and checkpoints. Track job failures, evaluation results and capacity before promoting a checkpoint to serving."
+        ]
+      ]
+    },
+    {
+      "id": "infra-product-security",
+      "case": "cyber-data",
+      "theme": "security",
+      "title": "Infrastructure & Product Security",
+      "summary": "Deny-first access, service-to-service mTLS, packet-level diagnosis, and security telemetry.",
+      "detail": "At Apple, I worked with application teams on deny-first IAM boundaries, service-to-service mTLS and production readiness. At Cyber Data Lake, I owned a three-rack security testbed spanning bare metal, network protection, and telemetry ingestion.",
+      "points": [
+        [
+          "Platform and application boundaries",
+          "Scoped identities and network access at deployment time and worked with application owners on access controls and observability."
+        ],
+        [
+          "Hardware and telemetry",
+          "Used MACsec at the link layer, diagnosed network paths with packet captures, and built Rust agents that forwarded PCAP and NetFlow events from FPGA NICs."
+        ]
+      ]
+    }
+  ]
 }

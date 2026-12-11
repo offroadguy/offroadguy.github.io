@@ -3,8 +3,8 @@
     <div class="home-wrap hero-layout">
       <div class="hero-story">
         <div class="byline"><img src="assets/venkata-ganji.jpg" alt="" width="36" height="36"> Venkata Ganji <span>·</span> AI infrastructure engineer</div>
-        <h1>From cloud to<br><em>production inference.</em></h1>
-        <p>At Apple through Mphasis, I owned GPU Kubernetes, model onboarding tooling, and Solr infrastructure. I co-owned the enterprise AI platform that connected model serving, retrieval, and application teams.</p>
+        <h1>From bare metal to<br><em>production inference.</em></h1>
+        <p>At Apple through Mphasis, I owned ARM64 bare-metal Kubernetes, NVIDIA GPU infrastructure on AWS EKS, and Solr. I worked with workload teams to onboard services and keep production inference reliable.</p>
         <div class="hero-actions"><a class="primary-link" href="#work">Explore the case studies <span aria-hidden="true">↓</span></a><a href="downloads/Venkata_Ganji_Resume.pdf">Résumé <span aria-hidden="true">↗</span></a></div>
       </div>
       <figure class="system-flow">
@@ -36,7 +36,7 @@
     <div><dt>15+</dt><dd>GPU and platform Kubernetes clusters across environments</dd></div>
     <div><dt>~7.0s → ~1.9s</dt><dd>Solr vector-query latency</dd></div>
     <div><dt>15,000+</dt><dd>Embedding collections across five Solr clusters in one region</dd></div>
-    <div><dt>$500K+</dt><dd>Combined Solr and Mac infrastructure savings</dd></div>
+    <div><dt>$266K+</dt><dd>Annualized Solr infrastructure savings</dd></div>
   </dl>
 
   <section class="home-wrap story-section" id="platform">
@@ -44,20 +44,20 @@
     <div class="story-grid" id="kubernetes">
       <div class="story-copy">
         <h2>Getting models from weights to production</h2>
-        <p>I owned the GPU Kubernetes cluster lifecycle, capacity planning, scaling, and production incident response. I built API-backed onboarding tooling that staged weights from S3 to FSx, verified checksums, and integrated with Argo CD and Flux.</p>
-        <p>I ran pre-onboarding inference evaluations with a Principal Development Engineer. We varied input and output length, concurrency, batching, precision, KV-cache settings, and GPU parallelism, then measured latency, throughput, memory, errors, cost, and output quality.</p>
+        <p>I owned GPU Kubernetes build, upgrades, capacity planning, and incident response. I co-developed Go onboarding tooling and built Python automation for S3-to-FSx weight staging, checksum checks, and GitOps deployment.</p>
+        <p>I worked with principal developers to reserve GPU capacity for daytime inference and schedule training, RL post-training, and LoRA tuning overnight. I sized serving replicas against SLOs and error budgets, and joined P0/P1 calls with application teams.</p>
         <ul class="word-strip" aria-label="Representative GPU platforms"><li>V100</li><li>A10G</li><li>L40S</li><li>A100</li><li>GB300</li></ul>
         <a class="story-link" href="cases/genai.html#kubernetes">Read the Apple platform case <span aria-hidden="true">↗</span></a>
       </div>
       <div class="model-panel" id="inference">
-        <div class="section-label">REPRESENTATIVE MODEL WORKLOADS</div>
+        <div class="section-label">REPRESENTATIVE MODEL FAMILIES</div>
         <ul class="model-list">
-          <li><span class="model-mark qwen" aria-hidden="true">Q</span><span><strong>Qwen3-235B-A22B</strong><small>Qwen</small></span></li>
-          <li><span class="model-mark mixtral" aria-hidden="true">M</span><span><strong>Mixtral-8x22B-Instruct-v0.1</strong><small>Mistral AI</small></span></li>
-          <li><span class="model-mark gpt" aria-hidden="true">G</span><span><strong>gpt-oss-120b</strong><small>OpenAI</small></span></li>
-          <li><span class="model-mark foundation" aria-hidden="true">A</span><span><strong>Apple foundation models</strong><small>Enterprise platform workloads</small></span></li>
+          <li><span class="model-mark qwen" aria-hidden="true">Q</span><span><strong>Qwen</strong><small>Qwen</small></span></li>
+          <li><span class="model-mark mixtral" aria-hidden="true">M</span><span><strong>Mistral &amp; Mixtral</strong><small>Mistral AI</small></span></li>
+          <li><span class="model-mark gpt" aria-hidden="true">G</span><span><strong>gpt-oss</strong><small>OpenAI</small></span></li>
+          <li><span class="model-mark foundation" aria-hidden="true">A</span><span><strong>Apple Foundation Models</strong><small>Enterprise platform workloads</small></span></li>
         </ul>
-        <p>Serving work included general-purpose, reasoning, coding, and vision or multimodal models.</p>
+        <p>Serving configurations also included DeepSeek, Gemma, Jamba, and Phi, across general-purpose, reasoning, coding, and multimodal workloads.</p>
       </div>
     </div>
   </section>
@@ -90,7 +90,7 @@
     <div class="story-copy">
       <div class="section-label">FREDDIE MAC · HIGH AVAILABILITY &amp; DISASTER RECOVERY</div>
       <h2>Modernizing a platform that had to stay recoverable</h2>
-      <p>Through Cloudwick, I helped replace manual VMware workflows with cloud-native infrastructure and automated deployments. I led mortgage-document migration work from Hadoop and Solr to Elasticsearch/OpenSearch and S3, and built recovery automation using Airflow and Python.</p>
+      <p>Through Cloudwick, I co-wrote SOWs and led 3–8 engineers across 5+ projects. I worked with the client’s senior director, product owner, and architect to take migrations and platform changes from proof of concept to production.</p>
       <p>The modernization included active-active US East and West infrastructure. The delivered hybrid-cloud recovery environment achieved an approximately <strong>15-minute RPO</strong> and <strong>2-hour RTO</strong>.</p>
       <a class="story-link" href="cases/cloud-foundations.html#platform-lifecycle">Read the cloud and recovery case <span aria-hidden="true">↗</span></a>
     </div>
@@ -115,7 +115,7 @@
   <section class="lab-band" id="about">
     <div class="home-wrap story-grid">
       <div><div class="section-label">INDEPENDENT PROJECT</div><h2>Inference Lab</h2></div>
-      <div><p>An open-source lab for reproducible vLLM serving experiments. It onboards Hugging Face models, runs them on Modal GPUs, compares latency and throughput, and records configuration and cleanup evidence. Four Qwen2.5 sizes passed serving smoke tests.</p><a class="story-link" href="https://github.com/offroadguy/inference-lab">Explore Inference Lab on GitHub <span aria-hidden="true">↗</span></a></div>
+      <div><p>An open-source lab for reproducible vLLM serving experiments. It onboards Hugging Face models, runs them on Modal GPUs, compares latency and throughput, and records configuration and cleanup evidence. Four Qwen2.5 sizes passed serving smoke tests. Outside work, I’m studying inference engineering and use Claude Pro and Claude Code to prototype infrastructure monitoring tools.</p><a class="story-link" href="https://github.com/offroadguy/inference-lab">Explore Inference Lab on GitHub <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
   <section class="home-wrap story-section story-grid foundations" aria-labelledby="foundations-title">

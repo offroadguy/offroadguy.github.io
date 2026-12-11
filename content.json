@@ -1,7 +1,7 @@
 {
   "name": "Venkata Ganji",
   "headline": "AI infrastructure. Platform engineering. Production ownership.",
-  "intro": "AI infrastructure and platform engineer with 12 years building and operating production distributed systems. At Apple, I owned GPU Kubernetes platform engineering, model-onboarding tooling and Solr infrastructure within a shared enterprise AI platform. My work connects cloud architecture, hardware, deployment automation, performance engineering and production reliability—from building the foundation to observability, high availability and recovery.",
+  "intro": "AI infrastructure engineer with 12 years building distributed systems, from ARM64 bare-metal Kubernetes to GPU model serving on AWS. At Apple through Mphasis, I owned GPU platform operations and worked with application teams to bring workloads into production.",
   "linkedin": "https://www.linkedin.com/in/venkata-sai-ganji-3a30a2a4/",
   "cases": [
     {
@@ -11,11 +11,11 @@
       "short": "Enterprise GenAI platform",
       "category": "AI INFRASTRUCTURE",
       "engagement": "Apple · Contract via Mphasis · Apr 2024–Aug 2026",
-      "role": "AI Platform Engineering / Infrastructure / Operations",
+      "role": "AI Platform & Infrastructure Engineering SME",
       "color": "teal",
       "diagram": "genai",
-      "deck": "GPU Kubernetes ownership, model-onboarding tooling, search performance and production reliability across an internal enterprise AI serving platform.",
-      "summary": "I owned GPU Kubernetes platform engineering, model-weight serving and onboarding tooling, Solr infrastructure and performance engineering, and Mac document-conversion infrastructure. I co-owned the wider enterprise AI platform with the team, including ingestion/inference GitOps onboarding and observability. Elasticsearch and Milvus were shared ownership.",
+      "deck": "On-premises ARM64 Kubernetes, NVIDIA GPU fleets on AWS EKS, model onboarding, and production reliability.",
+      "summary": "I owned on-premises Kubernetes on Apple ARM64 bare metal, GPU Kubernetes on AWS EKS, model onboarding tooling and Solr infrastructure. I co-owned the wider AI platform, including application onboarding and observability, and shared ownership of Elasticsearch and Milvus.",
       "metrics": [
         [
           "15,000+ collections",
@@ -26,20 +26,21 @@
           "Approximate vector-query latency"
         ],
         [
-          "$500K+",
-          "Combined Solr + Mac infrastructure savings"
+          "$266K+ annualized",
+          "Solr infrastructure savings from the Graviton migration"
         ]
       ],
       "problem": "Enterprise teams needed a shared platform for document Q&A, enterprise chat, incident intelligence and coding-agent workflows. These experiences depended on more than a model endpoint: documents had to be ingested, transformed and indexed; retrieval had to remain responsive; and model deployments needed repeatable artifact and runtime configuration. Different workloads also placed different demands on CPU, storage and GPU capacity.",
       "ownership": [
-        "Owned GPU Kubernetes platform build, lifecycle, tooling, capacity planning and production operations on AWS EKS, including upgrades, patching and incident response. Operated NVIDIA V100, A10G, L40S, A100, and GB300 infrastructure.",
+        "Owned the lifecycle of Apple private-cloud Kubernetes on ARM64 bare metal and the NVIDIA GPU Kubernetes fleet on AWS EKS, including build, upgrades, patching and incident response.",
         "Operated NVIDIA GPU Operator, Karpenter and cluster networking across environments, including Calico/Cilium. Connected GPU workload placement and cluster lifecycle decisions to model-serving requirements.",
-        "Designed and built model-weight serving and onboarding tooling: Helm/Argo CD, vLLM, S3-to-FSx staging, checksum validation and read-only mounts. Worked with tensor parallelism, GPU memory sizing, context limits and LoRA configuration.",
+        "Co-developed Go model-onboarding tooling and built Python automation for staging model weights from S3 to FSx, checking integrity and delivering workloads with GitOps.",
         "Owned Solr infrastructure, performance, IaC and lifecycle tooling at approximately 200-node, multi-region scale. Supported 15,000+ embedding collections across five clusters in one region; co-owned Elasticsearch and Milvus.",
-        "Developed Go model-checksum and Kafka topic/user resource-generation tools. Built a TypeScript CLI to validate GPU allocation, tensor parallelism, model paths, storage mounts and startup probes before deployment.",
+        "Worked with workload owners to reserve daytime GPU capacity for inference and schedule training, RL post-training and LoRA tuning overnight. Sized production model replicas against SLOs and error budgets.",
         "Operated DCGM GPU monitoring with Prometheus/Grafana and co-owned wider observability. Led investigations across deployment readiness, storage/PVC failures, networking, queues and p95/p99 latency; coordinated root-cause analysis and corrective actions.",
-        "Coordinated US/APAC engineers, guided migrations and mentored teammates. Worked directly with customer leaders on incoming workloads, capacity and service constraints; partnered with developers on application GitOps onboarding.",
-        "Owned Mac conversion infrastructure, IaC and tooling; productionized EC2 Mac conversion with application developers."
+        "Partnered with internal principal developers to onboard services, coordinated engineers across the US and APAC during migrations and joined customer calls for P0/P1 incidents.",
+        "Owned Mac conversion infrastructure, IaC and tooling; productionized EC2 Mac conversion with application developers.",
+        "Worked with application teams on deny-first IAM boundaries, service-to-service mTLS, rate limits and rollout readiness."
       ],
       "flow": [
         [
@@ -77,12 +78,11 @@
         "Supported 15,000+ project-embedding collections across five Solr clusters in one region, with at least 90% active; owned Solr infrastructure at approximately 200-node, multi-region scale.",
         "Reduced vector-query latency from approximately 7.0 seconds to 1.9 seconds through JVM/GC, operating-system, cache, query and index tuning.",
         "Migrated 200 Solr nodes to Graviton/ARM64 while preserving query throughput, reducing cost 19.8% ($266K+ annualized).",
-        "Production configurations specified 226 application-cluster workers across two AWS regions and 105 West-region document-processing replicas for parsing, chunking and PDF conversion. These are configured desired counts, not a live fleet inventory.",
-        "Delivered $500K+ in combined Solr and Mac infrastructure savings. Component rates: $266K+ annualized from Solr and approximately $16K/month from EC2 Mac document conversion. The combined figure is not stated as an annual total.",
+        "Owned Mac document-conversion infrastructure and automation, saving approximately $16K per month.",
         "Operated across 15+ GPU and platform Kubernetes clusters with the team. GPU environments included NVIDIA V100, A10G, L40S, A100, and GB300 infrastructure."
       ],
       "operations": "I followed production failures across model artifacts, serving workloads, Kubernetes, storage and network dependencies. When incomplete model staging blocked checksum validation and serving readiness, I restored validated artifacts and made successful staging and validation a deployment prerequisite. I also diagnosed embedding-service timeouts caused by worker conntrack exhaustion, addressing connection pooling, bounded concurrency and conntrack sizing. DCGM GPU telemetry, Prometheus/Grafana, PCAP and application latency helped connect infrastructure behavior to user impact.",
-      "scope": "Sanitized logical architecture, with personal and team ownership distinguished. Configured worker and replica counts describe desired configuration rather than a live fleet inventory. Model names describe platform serving scope, not training ownership. Latency figures refer to vector queries; no LLM throughput, TTFT or GPU-utilization improvement is claimed.",
+      "scope": "Sanitized logical architecture. Model families describe representative platform configurations. The reported latency improvement applies to vector queries.",
       "tags": [
         "Kubernetes/EKS",
         "vLLM",
@@ -118,12 +118,12 @@
       ],
       "tiles": [
         [
-          "GPU KUBERNETES OWNERSHIP",
-          "Owned build, lifecycle, tooling, capacity planning and production operations."
+          "KUBERNETES FLEET OWNERSHIP",
+          "Owned on-premises ARM64 Kubernetes and AWS EKS GPU build, upgrades, capacity and incident response."
         ],
         [
           "MODEL DELIVERY AND SERVING",
-          "Personally built onboarding, staging and validation tooling; vLLM deployment configuration."
+          "Co-developed Go onboarding tooling and built Python automation, with S3-to-FSx staging and vLLM deployment."
         ],
         [
           "SEARCH AND VECTOR INFRASTRUCTURE",
@@ -131,11 +131,11 @@
         ],
         [
           "PRODUCTION RELIABILITY",
-          "GPU Operator, Karpenter, networking and DCGM; incidents and customer workload planning."
+          "GPU Operator, Karpenter and DCGM. Planned capacity with workload teams and joined P0/P1 response."
         ]
       ],
       "technology_key": "Apple",
-      "model_platform": "Representative workloads included Apple foundation models, Qwen3-235B-A22B, Mixtral-8x22B-Instruct-v0.1, and gpt-oss-120b. The platform served general-purpose, reasoning, coding, and vision or multimodal workloads.",
+      "model_platform": "Representative serving configurations covered Apple Foundation Models, Qwen, Mistral and Mixtral, DeepSeek, Gemma, Jamba, Phi and gpt-oss. Workloads included general-purpose, reasoning, coding and multimodal use cases.",
       "model_scope": "I partnered with a Principal Development Engineer on pre-onboarding inference evaluations. We varied request rate, input and output lengths, batching, precision and quantization, KV-cache settings, scheduling, and GPU parallelism. We measured latency, throughput, memory, errors, cost, and output quality.",
       "cloud_experience": "I worked with AWS and GCP Vertex AI, and built tooling for Apple private cloud and Alibaba Cloud. My broader Cloudwick experience also included production Azure."
     },
@@ -146,11 +146,11 @@
       "short": "Cyber telemetry & distributed ingestion",
       "category": "DISTRIBUTED INGESTION",
       "engagement": "Cloudwick · Cyber Data Lake / Amorphic · Nov 2016–Dec 2018",
-      "role": "Lead Solutions Engineer",
+      "role": "Lead Infra and Performance Engineer",
       "color": "blue",
       "diagram": "cyber-overview",
       "deck": "Turning packets, flows and security events into a correlated data platform, with performance work from the network interface through distributed storage.",
-      "summary": "I owned the three-rack cyber data lake infrastructure end to end: hardware and network integration, operational tooling and performance tuning. I connected PCAP, NetFlow, application logs and firewall events to a correlated distributed-data platform.",
+      "summary": "I built and operated a three-rack cybersecurity testbed, from bare-metal provisioning and network security to capture performance, Rust telemetry agents and distributed search.",
       "metrics": [
         [
           "3 racks",
@@ -167,11 +167,11 @@
       ],
       "problem": "Security data arrived in different shapes and at different rates: raw packet capture, NetFlow, application logs and firewall events. The engineering challenge was to collect those signals, move them into distributed processing and storage, and make them useful together. A packet-capture path also has different bottlenecks from a log pipeline, so testing needed to span NICs, disks, network fabrics, brokers and analytics services.",
       "ownership": [
-        "Implemented collection of PCAP, NetFlow, application logs and firewall events to support a correlated cyber data lake.",
+        "Built Rust agents to forward PCAP and NetFlow from SolarCapture FPGA NICs. Correlated the traffic with application logs and firewall events.",
         "Owned Supermicro servers, high-throughput NICs, IXIA and ToR / supervisor-switch integration in the three-rack capture/replay environment; tuned the testbed for 160 Gb/s packet capture.",
         "Owned operational and performance tooling across capture, hardware and distributed data; engineered Corelight/IXIA integrations and operated Hadoop, Kafka, Spark, Solr, HBase and Elasticsearch.",
         "Built Prometheus monitoring for collector agents and automated cloud/on-premises deployment using CloudFormation, Ansible, Jenkins, GitLab, Kickstart, Puppet and Python APIs.",
-        "Set up PXE provisioning for Supermicro hosts, worked with BGP at the top-of-rack layer, and integrated IXIA, SolarCapture NICs, packet brokers, and IDS/IPS telemetry."
+        "Provisioned Supermicro hosts with PXE and integrated packet brokers and IDS/IPS telemetry. Used BGP at the top of rack and MACsec for link protection."
       ],
       "flow": [
         [
@@ -420,7 +420,7 @@
       "color": "purple",
       "diagram": "cloud-overview",
       "deck": "Building the cloud foundation and carrying it through automation, production operations, high availability and disaster recovery.",
-      "summary": "I designed and productionized cloud infrastructure for a document and search platform—from networking, identity and reusable IaC to workload integration, production operations and hybrid-cloud disaster recovery. I worked across architecture, software tooling and operations to make the platform deployable, observable and recoverable.",
+      "summary": "Co-wrote SOWs and led 3–8 engineers across 5+ projects, working daily with the client senior director, product owner and solution architect from proof of concept to production. Delivered cloud foundations, federated access, Kubernetes modernization and hybrid-cloud disaster recovery.",
       "metrics": [
         [
           "~15 min",
@@ -440,7 +440,7 @@
         "Designed proxy, load-balancing and autoscaling infrastructure supporting the document platform's move to AWS.",
         "Developed reusable Terraform, CloudFormation and Ansible provisioning/landing-zone workflows covering compute, search, networking, IAM, secrets, encryption and cross-region storage.",
         "Designed federated authentication using PingFederate, Vault, AWS IAM/STS, ADFS and SAML across four environments; partnered with InfoSec on on-premises-to-S3 connectivity.",
-        "Built platform deployment and operations tooling and worked across observability, high availability and recovery as part of end-to-end cloud platform delivery.",
+        "Migrated WebLogic SOAP endpoints to REST, then moved Java services to AWS EKS using custom Helm charts and infrastructure as code.",
         "Built and productionized a hybrid-cloud DR environment using cross-region replication, S3, Airflow, Python and Elasticsearch/ELK, delivered within six months."
       ],
       "flow": [
@@ -556,7 +556,7 @@
     },
     {
       "title": "Kubernetes platform engineering",
-      "description": "Owned GPU Kubernetes build, lifecycle, tooling, capacity planning and production operations; co-owned application platform engineering and GitOps onboarding.",
+      "description": "Owned Apple ARM64 bare-metal Kubernetes and AWS EKS GPU fleet lifecycle, capacity planning and production operations.",
       "detail": "EKS · GPU Operator · Karpenter · Calico/Cilium · DCGM",
       "case": "genai",
       "anchor": "kubernetes"
@@ -903,7 +903,7 @@
   "education": "Master of Science in Computer Science, Texas A&M University–Kingsville, May 2014. Additional graduate study at Montana State University, 15 credits.",
   "kubernetes_story": {
     "title": "The Kubernetes foundation behind AI serving.",
-    "intro": "At Apple, I owned the GPU Kubernetes foundation on EKS: cluster build, lifecycle, tooling, capacity planning and production incidents. I also co-owned the application platform around it, partnering with developers on ingestion and inference GitOps onboarding.",
+    "intro": "I owned Apple ARM64 bare-metal Kubernetes and NVIDIA GPU Kubernetes on AWS EKS. I partnered with internal principal developers on workload onboarding and coordinated US/APAC engineers through migrations and production support.",
     "cards": [
       [
         "Build and evolve the platform",
@@ -921,15 +921,15 @@
     "stages": [
       [
         "Build and evolve",
-        "Application services and GPU model hosting ran in separate Kubernetes environments. I owned GPU cluster build and lifecycle, while co-owning the wider application platform. Node upgrades and patching had to account for model reload time and serving availability."
+        "Owned fleet lifecycle for ARM64 bare-metal Kubernetes and GPU EKS. GPU upgrades and patching had to account for model reload time and serving availability."
       ],
       [
         "Onboard and release",
-        "I personally built model-onboarding tooling to stage weights from S3 to FSx, validate checksums and mount artifacts read-only. Helm/Argo CD delivered model workloads; Flux/Kustomize supported application GitOps onboarding."
+        "I co-developed Go tooling and built Python automation for model onboarding, including S3-to-FSx staging, checksum checks and read-only mounts. Helm/Argo CD and Flux supported the reviewed GitOps rollout."
       ],
       [
         "Plan capacity and connectivity",
-        "I operated Karpenter and GPU Operator and planned capacity against model placement and customer workloads. Calico and Cilium appeared in different cluster generations; networking, DNS and storage had to be ready before a serving endpoint was useful."
+        "Worked with workload owners to reserve daytime GPU capacity for inference and schedule training, RL post-training and LoRA tuning overnight. Sized production model replicas against SLOs and error budgets. I operated Karpenter, GPU Operator and Calico/Cilium across environments."
       ],
       [
         "Observe and recover",
@@ -955,30 +955,30 @@
       ],
       [
         "Security and persistent storage",
-        "cert-manager · Kubernetes RBAC · NetworkPolicy · FSx for Lustre model storage · PVCs and CSI integrations; Gatekeeper and EFS/EBS CSI appeared in wider platform configurations."
+        "Deny-first IAM boundaries, service-to-service mTLS, Kubernetes RBAC, NetworkPolicy and shared model storage on FSx for Lustre."
       ],
       [
         "Distributed serving support",
-        "LeaderWorkerSet model-serving templates, Ray head/worker startup and KubeRay deployment configuration in adjacent infrastructure."
+        "Production model validation and inference evaluation with Slurm, plus Ray head/worker startup and KubeRay deployment configurations."
       ]
     ],
     "scope": "I owned GPU platform engineering within a team-built AI platform. Tools varied by environment and cluster generation; this is a view of the operational ecosystem, not one identical installation everywhere."
   },
   "inference_story": {
     "title": "Production serving experience. Deeper inference engineering.",
-    "intro": "My foundation is hands-on production serving infrastructure. At Apple, I owned GPU Kubernetes engineering and personally built model-weight onboarding and serving tooling. I worked with vLLM runtime configuration, GPU memory sizing, tensor parallelism, context limits, LoRA and deployment readiness.",
-    "learning": "I’m now deepening my understanding of inference internals through structured study and practical exercises: prefill and decode, KV-cache behavior, scheduling, and reproducible latency and throughput measurement.",
+    "intro": "I operated GPU serving infrastructure and partnered with a principal development engineer on onboarding and model evaluation. My work covered vLLM configuration, GPU memory sizing, tensor parallelism, context limits and LoRA.",
+    "learning": "Outside work I am studying inference engineering and systems design, including prefill and decode, KV-cache behavior, batching, GPU profiling and reproducible benchmarking.",
     "contribution": "I bring immediate ownership of serving-platform infrastructure, tooling, capacity planning and production troubleshooting. I am building on that experience to take on deeper inference-performance work, with the same habit of investigating across system boundaries.",
     "production": [
       "GPU Kubernetes build, lifecycle and production operations",
-      "Personally built artifact staging, checksum validation and deployment tooling",
+      "Go and Python tooling for model onboarding, weight staging and checksum checks",
       "vLLM runtime configuration, tensor parallelism and serving readiness",
       "DCGM monitoring, capacity planning and production incident response"
     ],
     "study": [
       "Prefill/decode and KV-cache behavior",
       "Serving performance and reproducible benchmarking",
-      "Next tools to explore: GenAI-Perf, SGLang and LMCache"
+      "Independent vLLM inference lab using Hugging Face models and Modal GPUs"
     ],
     "scope": "Production experience covers the serving platform and its tooling. Advanced inference optimization, kernel-level work and new benchmarking tools remain separate learning areas."
   },
